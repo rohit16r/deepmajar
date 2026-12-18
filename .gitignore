@@ -20,3 +20,4 @@ ml_training/saved_models/**/*.bin
 ml_training/saved_models/text_model/checkpoint-*/
 venv311/
 venv/
+venvScriptsactivate
