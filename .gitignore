@@ -1,0 +1,22 @@
+venv/
+__pycache__/
+*.pyc
+.env
+ml_training/datasets/
+ml_training/saved_models/*.h5
+ml_training/saved_models/*.pkl
+app/static/uploads/*
+app/static/models/*.h5
+app/static/models/*.pkl
+.DS_Store
+*.log
+venv311/
+
+# AI model weights and training checkpoints
+ml_training/saved_models/**/*.pth
+ml_training/saved_models/**/*.safetensors
+ml_training/saved_models/**/*.pt
+ml_training/saved_models/**/*.bin
+ml_training/saved_models/text_model/checkpoint-*/
+venv311/
+venv/
