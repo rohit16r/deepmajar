@@ -8,14 +8,15 @@ from app.models.fusion import fuse
 import os
 import datetime
 import subprocess
+import imageio_ffmpeg
 
 assessment_bp = Blueprint('assessment', __name__)
 
 UPLOAD_FOLDER = "app/static/uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-# FFmpeg ka full path (winget installation se)
-FFMPEG_PATH = r"C:\Users\HP\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin\ffmpeg.exe"
+# FFmpeg binary imageio-ffmpeg package se aata hai (Mac, Windows aur Linux sab par chalta hai)
+FFMPEG_PATH = imageio_ffmpeg.get_ffmpeg_exe()
 
 
 @assessment_bp.route('/assessment')
