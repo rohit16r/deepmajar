@@ -2,15 +2,22 @@ import os
 import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
-MODEL_PATH = "ml_training/saved_models/text_model"
+LOCAL_PATH = "ml_training/saved_models/text_model"
+HF_REPO = "rohitkumar16/depresense-text"
+
+# Agar local folder me model weights hain to wahi use hoga (aapke Mac par),
+# warna Hugging Face se download hoga (Render par).
+if os.path.exists(os.path.join(LOCAL_PATH, "model.safetensors")):
+    MODEL_PATH = LOCAL_PATH
+else:
+    MODEL_PATH = HF_REPO
+
 _tokenizer = None
 _model = None
 
 def load_model():
     global _tokenizer, _model
     if _model is None:
-        if not os.path.exists(MODEL_PATH):
-            raise FileNotFoundError(f"Text model not found at {MODEL_PATH}")
         _tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
         _model = AutoModelForSequenceClassification.from_pretrained(MODEL_PATH)
         _model.eval()
