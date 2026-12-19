@@ -34,7 +34,7 @@ librosa==0.10.1
 llvmlite==0.50.0
 MarkupSafe==3.0.4
 matplotlib==3.11.2
-mediapipe==0.10.30
+mediapipe==0.10.21
 mpmath==1.3.0
 msgpack==1.2.4
 narwhals==2.31.0
